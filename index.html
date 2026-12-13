@@ -28,7 +28,7 @@
   --day:var(--accent);
   --head:"Chakra Petch","Arial Narrow",sans-serif;
   --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
 }
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
@@ -42,7 +42,7 @@ button{cursor:pointer}
 .app{max-width:640px;margin:0 auto;padding-inline:16px;padding-block:0 72px}
 
 /* Kopf */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin-inline:-16px;padding:14px 16px 0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:5;margin-inline:-16px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px}
 .brand img{width:30px;height:30px;border-radius:8px;flex:none;box-shadow:0 0 0 1px var(--line2)}
 .brand .txt{flex:1}
@@ -226,7 +226,7 @@ input[type=file].inp::file-selector-button{border:1px solid var(--line2);backgro
 <script>
 {
 const KEY='split-baukasten-v1';
-const DEFAULT_PLAN={"format": "gymplan", "version": 1, "name": "Blanko 4er-Split", "description": "3er-Split mit Arm-/Schulterfokus, erweitert um einen hüftdominanten Beintag. Muskelgruppen-Slots, Übungswahl frei.", "rounds": 6, "trackLoad": true, "deload": {"enabled": true, "setFactor": 0.5, "note": "Sätze halbiert, Wiederholungsbereich bleibt, Last etwa 10–20 % runter."}, "days": [{"id": "ok1", "name": "OK1", "title": "Push + Core", "color": "red", "slots": [{"id": "a1", "name": "Brust – Compound", "sets": 3, "reps": "6–10"}, {"id": "a2", "name": "Brust – Isolation", "sets": 2, "reps": "10–15"}, {"id": "a3", "name": "Trizeps – Overhead / gedehnt", "sets": 3, "reps": "8–12", "hint": "Arme über Kopf"}, {"id": "a4", "name": "Trizeps – frei", "sets": 2, "reps": "10–15"}, {"id": "a5", "name": "Hintere Schulter", "sets": 3, "reps": "12–20"}, {"id": "a6", "name": "Core – Flexion", "sets": 3, "reps": "10–15"}]}, {"id": "uk1", "name": "UK1", "title": "Beine – Hüfte", "color": "green", "slots": [{"id": "d1", "name": "Beine – unilateral", "sets": 3, "reps": "10–12", "hint": "z. B. Bulgarian Split Squat, hüftbetont"}, {"id": "d2", "name": "Hamstrings – Hüftstreckung", "sets": 2, "reps": "8–10", "hint": "z. B. RDL – nur bei ruhigem Hamstring-Ansatz"}, {"id": "d3", "name": "Unterer Rücken", "sets": 2, "reps": "10–15", "hint": "Bewegung aus der Wirbelsäule, nicht aus der Hüfte"}, {"id": "d4", "name": "Hüftabduktoren", "sets": 2, "reps": "10–12"}, {"id": "d5", "name": "Core", "sets": 2, "reps": "10–15"}]}, {"id": "ok2", "name": "OK2", "title": "Pull + Core", "color": "blue", "slots": [{"id": "b1", "name": "Rücken – horizontaler Zug", "sets": 3, "reps": "6–10"}, {"id": "b2", "name": "Rücken – vertikaler Zug", "sets": 3, "reps": "8–12"}, {"id": "b3", "name": "Bizeps – gedehnt", "sets": 3, "reps": "8–12", "hint": "Arm hinter dem Körper"}, {"id": "b4", "name": "Bizeps – frei", "sets": 2, "reps": "10–15"}, {"id": "b5", "name": "Seitliche Schulter", "sets": 3, "reps": "12–20"}, {"id": "b6", "name": "Core – Anti-Rotation", "sets": 2, "reps": "10–15", "perSide": true}]}, {"id": "uk2", "name": "UK2", "title": "Beine + Arme", "color": "yellow", "slots": [{"id": "c1", "name": "Beine – Compound (Quad)", "sets": 3, "reps": "8–12", "hint": "ROM nach Freigabestand"}, {"id": "c2", "name": "Quadrizeps – Isolation", "sets": 2, "reps": "12–20"}, {"id": "c3", "name": "Hamstrings – Kniebeugung", "sets": 3, "reps": "10–15"}, {"id": "c4", "name": "Hüftabduktoren", "sets": 2, "reps": "12–20"}, {"id": "c5", "name": "Hüftadduktoren", "sets": 2, "reps": "12–20", "hint": "Abspreizung anfangs begrenzen"}, {"id": "c6", "name": "Waden – Soleus", "sets": 3, "reps": "10–15", "hint": "Knie gebeugt"}, {"id": "c7", "name": "Bizeps – frei", "sets": 3, "reps": "8–12"}, {"id": "c8", "name": "Trizeps – Overhead / gedehnt", "sets": 3, "reps": "10–15"}, {"id": "c9", "name": "Vordere Schulter", "sets": 3, "reps": "10–15"}]}]};
+const DEFAULT_PLAN={"format": "gymplan", "version": 1, "name": "Blanko 4er-Split v2", "description": "Ein Beintag plus Schulter-/Armtag mit Leg Curls. Antagonisten-Paarung: Bizeps am Push-, Trizeps am Pull-Tag. 15–16 Sätze pro Tag.", "rounds": 6, "trackLoad": true, "deload": {"enabled": true, "setFactor": 0.5, "note": "Sätze halbiert, Wiederholungsbereich bleibt, Last etwa 10–20 % runter."}, "days": [{"id": "ok1", "name": "OK1", "title": "Push + Bizeps", "color": "red", "slots": [{"id": "a1", "name": "Brust – Compound", "sets": 3, "reps": "6–10"}, {"id": "a2", "name": "Brust – Isolation", "sets": 2, "reps": "10–15"}, {"id": "b3", "name": "Bizeps – gedehnt", "sets": 3, "reps": "8–12", "hint": "Arm hinter dem Körper"}, {"id": "b4", "name": "Bizeps – frei", "sets": 2, "reps": "10–15"}, {"id": "a5", "name": "Hintere Schulter", "sets": 3, "reps": "12–20"}, {"id": "a6", "name": "Core – Flexion", "sets": 3, "reps": "10–15"}]}, {"id": "uk1", "name": "UK", "title": "Beine", "color": "green", "slots": [{"id": "d1", "name": "Beine – unilateral", "sets": 3, "reps": "10–12", "hint": "z. B. Bulgarian Split Squat, hüftbetont"}, {"id": "c2", "name": "Quadrizeps – Isolation", "sets": 2, "reps": "12–20", "hint": "ROM nach Freigabestand"}, {"id": "d2", "name": "Hamstrings – Hüftstreckung", "sets": 2, "reps": "8–10", "hint": "z. B. RDL – nur bei ruhigem Hamstring-Ansatz"}, {"id": "d4", "name": "Hüftabduktoren", "sets": 2, "reps": "10–12"}, {"id": "c5", "name": "Hüftadduktoren", "sets": 2, "reps": "12–20", "hint": "Abspreizung anfangs begrenzen"}, {"id": "c6", "name": "Waden – Soleus", "sets": 3, "reps": "10–15", "hint": "Knie gebeugt"}, {"id": "d5", "name": "Core", "sets": 2, "reps": "10–15"}]}, {"id": "ok2", "name": "OK2", "title": "Pull + Trizeps", "color": "blue", "slots": [{"id": "b1", "name": "Rücken – horizontaler Zug", "sets": 3, "reps": "6–10"}, {"id": "b2", "name": "Rücken – vertikaler Zug", "sets": 3, "reps": "8–12"}, {"id": "a3", "name": "Trizeps – Overhead / gedehnt", "sets": 3, "reps": "8–12", "hint": "Arme über Kopf"}, {"id": "a4", "name": "Trizeps – frei", "sets": 2, "reps": "10–15"}, {"id": "b5", "name": "Seitliche Schulter", "sets": 3, "reps": "12–20"}, {"id": "b6", "name": "Core – Anti-Rotation", "sets": 2, "reps": "10–15", "perSide": true}]}, {"id": "uk2", "name": "SA", "title": "Schultern + Arme", "color": "yellow", "slots": [{"id": "c9", "name": "Schulter – Drücken", "sets": 3, "reps": "8–12", "hint": "vordere Schulter, z. B. Schulterpresse"}, {"id": "c3", "name": "Hamstrings – Kniebeugung", "sets": 3, "reps": "10–15", "hint": "Leg Curl"}, {"id": "e1", "name": "Seitliche Schulter", "sets": 3, "reps": "12–20"}, {"id": "c7", "name": "Bizeps – frei", "sets": 3, "reps": "8–12"}, {"id": "c8", "name": "Trizeps – Overhead / gedehnt", "sets": 3, "reps": "10–15"}]}]};
 const COLORS={red:'Pink',blue:'Blau',yellow:'Gelb',green:'Mint',white:'Weiß',grey:'Violett'};
 const CNAMES=Object.keys(COLORS);
 const CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -300,12 +300,16 @@ const dayById=id=>P().days.find(d=>d.id===id);
 const blockIds=()=>Object.keys(S.blocks).map(Number).sort((a,b)=>a-b);
 
 /* ---------- Verlauf ---------- */
+/* Verlauf hängt an der Übungs-ID, nicht am Tag: eine Übung, die in einen anderen Tag wandert, behält ihren Verlauf */
+function keysOf(blk,slotId){const out=[];const suf='|'+slotId;
+  Object.keys(Object.assign({},blk.checks,blk.vals)).forEach(k=>{if(k.endsWith(suf)){const p=k.split('|');if(p.length===3&&p[2]===slotId)out.push({r:+p[0],d:p[1],k})}});
+  return out.sort((a,b)=>a.r-b.r);}
 function sessionsOf(dayId,slotId){
   const out=[];
   blockIds().forEach(b=>{const blk=S.blocks[b];
-    rounds().forEach(r=>{const k=ck(r,dayId,slotId);const c=blk.checks[k]||[],v=blk.vals[k]||[];const sets=[];
+    keysOf(blk,slotId).forEach(({r,d,k})=>{const c=blk.checks[k]||[],v=blk.vals[k]||[];const sets=[];
       for(let i=0;i<c.length;i++)if(c[i])sets.push({w:v[i]?v[i][0]:null,r:v[i]?v[i][1]:null});
-      if(sets.length)out.push({b,r,date:blk.dates[r+'|'+dayId]||'',ex:blk.ex[k]||'',sets})})});
+      if(sets.length)out.push({b,r,date:blk.dates[r+'|'+d]||'',ex:blk.ex[k]||'',sets})})});
   return out;
 }
 function metric(s,m){
@@ -320,10 +324,11 @@ const unit=m=>m==='sets'?'Sätze':'kg';
 const sesLabel=s=>(blockIds().length>1?'B'+s.b+' · ':'')+(s.r===DL()?'DL':'R'+s.r);
 const setsText=s=>s.sets.map(x=>x.w!=null&&x.r?nf(x.w)+'×'+x.r:'✓').join(' · ');
 function prevVals(dayId,slotId){
-  const order=[];blockIds().forEach(b=>rounds().forEach(r=>order.push([b,r])));
-  const cur=order.findIndex(([b,r])=>b===S.block&&r===view.r);
-  for(let i=cur-1;i>=0;i--){const [b,r]=order[i];const v=S.blocks[b].vals[ck(r,dayId,slotId)];if(v&&v.some(x=>x&&(x[0]!=null||x[1]!=null)))return{v,ex:S.blocks[b].ex[ck(r,dayId,slotId)]||''}}
-  return null;
+  let best=null;
+  blockIds().forEach(b=>{if(b>S.block)return;const blk=S.blocks[b];
+    keysOf(blk,slotId).forEach(({r,k})=>{if(b===S.block&&r>=view.r)return;const v=blk.vals[k];
+      if(v&&v.some(x=>x&&(x[0]!=null||x[1]!=null)))best={v,ex:blk.ex[k]||''}})});
+  return best;
 }
 
 let view={r:1,d:null};let tab='training';let finishArmed=false;let armed=null;let pending=null;
